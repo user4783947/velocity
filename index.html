@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Velocity Sports</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#050816;
+    color:white;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#00aeff;
+    border-radius:10px;
+}
+
+.bg{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top left,#00aeff22,transparent 30%),
+    radial-gradient(circle at bottom right,#7b00ff22,transparent 30%),
+    #050816;
+    z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(18px);
+    background:rgba(255,255,255,0.04);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    z-index:999;
+}
+
+.logo{
+    font-size:2rem;
+    font-family:'Orbitron',sans-serif;
+    color:#00aeff;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#00aeff;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    padding:120px 20px 40px;
+}
+
+.hero h1{
+    font-size:5rem;
+    font-family:'Orbitron',sans-serif;
+    background:linear-gradient(to right,#00aeff,#7b00ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:glow 2s infinite alternate;
+}
+
+.hero p{
+    margin-top:20px;
+    max-width:700px;
+    opacity:.8;
+    font-size:1.1rem;
+}
+
+.hero button{
+    margin-top:35px;
+    padding:16px 40px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(90deg,#00aeff,#7b00ff);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.hero button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px #00aeff;
+}
+
+/* PRODUCTS */
+
+.products{
+    padding:40px;
+}
+
+.title{
+    font-size:2.5rem;
+    text-align:center;
+    margin-bottom:50px;
+    font-family:'Orbitron',sans-serif;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:25px;
+    overflow:hidden;
+    transition:.4s;
+    backdrop-filter:blur(14px);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 35px rgba(0,174,255,.25);
+}
+
+.card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#00aeff;
+    font-size:1.4rem;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+.buy{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(90deg,#00aeff,#7b00ff);
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.buy:hover{
+    opacity:.85;
+}
+
+/* CART BUTTON */
+
+.cart-btn{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    border:none;
+    background:linear-gradient(90deg,#00aeff,#7b00ff);
+    color:white;
+    font-size:1.4rem;
+    cursor:pointer;
+    box-shadow:0 0 25px rgba(0,174,255,.5);
+    z-index:1000;
+}
+
+/* SIDEBAR CART */
+
+.cart{
+    position:fixed;
+    top:0;
+    right:-420px;
+    width:420px;
+    height:100vh;
+    background:#0d1329;
+    border-left:1px solid rgba(255,255,255,.08);
+    padding:25px;
+    transition:.4s;
+    z-index:2000;
+    overflow-y:auto;
+}
+
+.cart.active{
+    right:0;
+}
+
+.cart h2{
+    margin-bottom:20px;
+    font-family:'Orbitron',sans-serif;
+}
+
+.close-cart{
+    position:absolute;
+    top:20px;
+    right:20px;
+    background:red;
+    border:none;
+    color:white;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.close-cart:hover{
+    transform:scale(1.1);
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,.05);
+    padding:14px;
+    border-radius:14px;
+    margin-bottom:15px;
+}
+
+.remove{
+    background:red;
+    border:none;
+    color:white;
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.total{
+    margin-top:20px;
+    font-size:1.3rem;
+    color:#00aeff;
+    font-weight:bold;
+}
+
+.checkout-btn{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(90deg,#00aeff,#7b00ff);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* CHECKOUT */
+
+.checkout{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:3000;
+}
+
+.checkout-box{
+    width:90%;
+    max-width:500px;
+    background:#0d1329;
+    padding:30px;
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.checkout-box h2{
+    margin-bottom:20px;
+}
+
+.checkout-box input,
+.checkout-box select{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    background:#131c39;
+    color:white;
+}
+
+.pay-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(90deg,#00aeff,#7b00ff);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+/* AGREGA ESTO DEBAJO DE .pay-btn */
+
+.close-checkout{
+    position:absolute;
+    top:20px;
+    right:20px;
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:red;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.close-checkout:hover{
+    transform:scale(1.1);
+}
+
+.checkout-box{
+    position:relative;
+}
+
+.payment-message{
+    margin-top:15px;
+    text-align:center;
+    font-weight:bold;
+    min-height:20px;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    top:30px;
+    right:30px;
+    background:#00aeff;
+    color:white;
+    padding:16px 24px;
+    border-radius:14px;
+    opacity:0;
+    transform:translateY(-20px);
+    transition:.4s;
+    z-index:5000;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes glow{
+    from{
+        filter:drop-shadow(0 0 10px #00aeff);
+    }
+    to{
+        filter:drop-shadow(0 0 20px #7b00ff);
+    }
+}
+
+@media(max-width:600px){
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    nav{
+        padding:15px 20px;
+    }
+
+    nav ul{
+        display:none;
+    }
+
+    .cart{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<nav>
+
+    <div class="logo">VELOCITY </div>
+
+    </ul>
+
+</nav>
+
+<section class="hero">
+
+    <h1>LEVEL UP YOUR SPORTS </h1>
+
+    <p>
+        Equipamiento deportivo premium con estilo futurista
+    </p>
+
+    <button onclick="scrollProducts()">
+        Ver Productos
+    </button>
+
+</section>
+
+<section class="products" id="products">
+
+    <h2 class="title">🔥 Productos Destacados</h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="card-content">
+
+                <h2>Nike Phantom X</h2>
+
+                <div class="price">$120</div>
+
+                <button class="buy"
+                onclick="addToCart('Nike Phantom X',120)">
+                    Agregar al carrito
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://uploads.onecompiler.io/44nt6e3z6/44pybbqeh/descarga%20(1).jpg"
+
+            <div class="card-content">
+
+                <h2>Elite Basketball</h2>
+
+                <div class="price">$60</div>
+
+                <button class="buy"
+                onclick="addToCart('Elite Basketball',60)">
+                    Agregar al carrito
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://uploads.onecompiler.io/44nt6e3z6/44pybbqeh/1.jpg">
+
+            <div class="card-content">
+
+                <h2>Gym Beast Gloves</h2>
+
+                <div class="price">$35</div>
+
+                <button class="buy"
+                onclick="addToCart('Gym Beast Gloves',35)">
+                    Agregar al carrito
+                </button>
+
+
+<!-- AGREGA ESTAS NUEVAS CARDS DEBAJO DE LAS OTRAS -->
+
+<div class="card">
+
+    <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=1200&auto=format&fit=crop">
+
+    <div class="card-content">
+
+        <h2>Velocity Runner Pro</h2>
+
+        <div class="price">$140</div>
+
+        <button class="buy"
+        onclick="addToCart('Velocity Runner Pro',140)">
+            Agregar al carrito
+        </button>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <img src="https://uploads.onecompiler.io/44nt6e3z6/44pybbqeh/2.jpg">
+
+    <div class="card-content">
+
+        <h2>Pro Football Gloves</h2>
+
+        <div class="price">$45</div>
+
+        <button class="buy"
+        onclick="addToCart('Pro Football Gloves',45)">
+            Agregar al carrito
+        </button>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <img src="https://uploads.onecompiler.io/44nt6e3z6/44pybbqeh/3.jpg">
+
+    <div class="card-content">
+
+        <h2>Power Gym Set</h2>
+
+        <div class="price">$220</div>
+
+        <button class="buy"
+        onclick="addToCart('Power Gym Set',220)">
+            Agregar al carrito
+        </button>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <img src="https://uploads.onecompiler.io/44nt6e3z6/44pybbqeh/4,jpg.jfif">
+
+    <div class="card-content">
+
+        <h2>Gaming Sport Bottle</h2>
+
+        <div class="price">$25</div>
+
+        <button class="buy"
+        onclick="addToCart('Gaming Sport Bottle',25)">
+            Agregar al carrito
+        </button>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <img src="https://uploads.onecompiler.io/44nt6e3z6/44pybbqeh/5.jpg">
+
+    <div class="card-content">
+
+        <h2>Hyper Training Rope</h2>
+
+        <div class="price">$30</div>
+
+        <button class="buy"
+        onclick="addToCart('Hyper Training Rope',30)">
+            Agregar al carrito
+        </button>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?q=80&w=1200&auto=format&fit=crop">
+
+    <div class="card-content">
+
+        <h2>Street Basketball Shoes</h2>
+
+        <div class="price">$160</div>
+
+        <button class="buy"
+        onclick="addToCart('Street Basketball Shoes',160)">
+            Agregar al carrito
+        </button>
+
+    </div>
+
+</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<button class="cart-btn" onclick="toggleCart()">
+🛒
+</button>
+
+<div class="cart" id="cart">
+
+    <h2>🛒 Tu Carrito</h2>
+
+    <button class="close-cart"
+    onclick="toggleCart()">
+    ✖
+    </button>
+
+    <div id="cartItems"></div>
+
+    <div class="total">
+        Total: $<span id="total">0</span>
+    </div>
+
+    <button class="checkout-btn"
+    onclick="openCheckout()">
+        Finalizar Compra
+    </button>
+
+</div>
+
+<!-- POR ESTE -->
+
+<div class="checkout" id="checkout">
+
+    <div class="checkout-box">
+
+        <h2>💳 Pago Seguro</h2>
+
+        <!-- BOTÓN CERRAR -->
+
+        <button class="close-checkout"
+        onclick="closeCheckout()">
+        ✖
+        </button>
+
+        <input type="text"
+        id="name"
+        placeholder="Nombre completo">
+
+        <input type="email"
+        id="email"
+        placeholder="Correo electrónico">
+
+        <input type="text"
+        id="address"
+        placeholder="Dirección">
+
+        <select id="method">
+            <option value="">
+                Método de pago
+            </option>
+            <option>Visa</option>
+            <option>Mastercard</option>
+            <option>PayPal</option>
+            <option>Apple Pay</option>
+        </select>
+
+        <input type="text"
+        id="card"
+        placeholder="Número de tarjeta">
+
+        <div style="display:flex; gap:10px;">
+
+            <input type="text"
+            id="date"
+            placeholder="MM/YY">
+
+            <input type="text"
+            id="cvv"
+            placeholder="CVV">
+
+        </div>
+
+        <button class="pay-btn"
+        onclick="payNow()">
+            Pagar Ahora
+        </button>
+
+        <!-- MENSAJES -->
+
+        <div class="payment-message"
+        id="paymentMessage">
+        </div>
+
+    </div>
+
+</div>
+
+<div class="toast" id="toast">
+Producto agregado al carrito
+</div>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+function scrollProducts(){
+
+    document.getElementById('products')
+    .scrollIntoView({
+        behavior:'smooth'
+    });
+
+}
+
+/* POR ESTA */
+
+let cartOpen = false;
+
+function toggleCart(){
+
+    const cart =
+    document.getElementById('cart');
+
+    if(cartOpen){
+
+        cart.style.right = '-420px';
+
+        cartOpen = false;
+
+    }else{
+
+        cart.style.right = '0';
+
+        cartOpen = true;
+
+    }
+
+}
+
+function addToCart(name,price){
+
+    cart.push({
+        name,
+        price
+    });
+
+    total += price;
+
+    renderCart();
+
+    showToast();
+
+}
+
+function renderCart(){
+
+    const cartItems =
+    document.getElementById('cartItems');
+
+    cartItems.innerHTML = '';
+
+    cart.forEach((item,index)=>{
+
+        cartItems.innerHTML += `
+
+        <div class="cart-item">
+
+            <div>
+
+                <strong>${item.name}</strong>
+
+                <p>$${item.price}</p>
+
+            </div>
+
+            <button class="remove"
+            onclick="removeItem(${index})">
+            X
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById('total')
+    .innerText = total;
+
+}
+
+function removeItem(index){
+
+    total -= cart[index].price;
+
+    cart.splice(index,1);
+
+    renderCart();
+
+}
+
+function openCheckout(){
+
+    if(cart.length <= 0){
+
+        alert('⚠️ Tu carrito está vacío.');
+
+        return;
+    }
+
+    document.getElementById('checkout')
+    .style.display = 'flex';
+
+}
+
+
+/* AGREGA ESTAS FUNCIONES ARRIBA DE payNow() */
+
+function closeCheckout(){
+
+    document.getElementById('checkout')
+    .style.display = 'none';
+
+}
+
+function showPaymentMessage(text,color){
+
+    const message =
+    document.getElementById('paymentMessage');
+
+    message.innerText = text;
+
+    message.style.color = color;
+
+}
+
+/* REEMPLAZA TODA LA FUNCIÓN payNow() */
+
+function payNow(){
+
+    const name =
+    document.getElementById('name').value;
+
+    const email =
+    document.getElementById('email').value;
+
+    const address =
+    document.getElementById('address').value;
+
+    const method =
+    document.getElementById('method').value;
+
+    const card =
+    document.getElementById('card').value;
+
+    const date =
+    document.getElementById('date').value;
+
+    const cvv =
+    document.getElementById('cvv').value;
+
+    if(name === ''){
+
+        showPaymentMessage(
+        '⚠️ Falta el nombre completo.',
+        '#ff4d4d'
+        );
+
+        return;
+    }
+
+    if(email === ''){
+
+        showPaymentMessage(
+        '⚠️ Falta el correo electrónico.',
+        '#ff4d4d'
+        );
+
+        return;
+    }
+
+    if(address === ''){
+
+        showPaymentMessage(
+        '⚠️ Falta la dirección.',
+        '#ff4d4d'
+        );
+
+        return;
+    }
+
+    if(method === ''){
+
+        showPaymentMessage(
+        '⚠️ Selecciona un método de pago.',
+        '#ff4d4d'
+        );
+
+        return;
+    }
+
+    if(card === ''){
+
+        showPaymentMessage(
+        '⚠️ Falta el número de tarjeta.',
+        '#ff4d4d'
+        );
+
+        return;
+    }
+
+    if(date === ''){
+
+        showPaymentMessage(
+        '⚠️ Falta la fecha de expiración.',
+        '#ff4d4d'
+        );
+
+        return;
+    }
+
+    if(cvv === ''){
+
+        showPaymentMessage(
+        '⚠️ Falta el CVV.',
+        '#ff4d4d'
+        );
+
+        return;
+    }
+
+    const btn =
+    document.querySelector('.pay-btn');
+
+    btn.innerText =
+    'Procesando pago...';
+
+    btn.disabled = true;
+
+    showPaymentMessage(
+    '✅ Pago procesado correctamente.',
+    '#00ff99'
+    );
+
+    setTimeout(()=>{
+
+        cart = [];
+
+        total = 0;
+
+        renderCart();
+
+        document.getElementById('checkout')
+        .style.display = 'none';
+
+       
+
+         document.getElementById('cart')
+        .style.right = '-420px';
+
+        cartOpen = false;
+        btn.innerText =
+        'Pagar Ahora';
+
+        btn.disabled = false;
+
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('address').value = '';
+        document.getElementById('method').value = '';
+        document.getElementById('card').value = '';
+        document.getElementById('date').value = '';
+        document.getElementById('cvv').value = '';
+
+        showPaymentMessage('', '');
+
+    },2500);
+
+}
+
+function showToast(){
+
+    const toast =
+    document.getElementById('toast');
+
+    toast.classList.add('show');
+
+    setTimeout(()=>{
+
+        toast.classList.remove('show');
+
+    },2000);
+
+}
+
+</script>
+
+</body>
+</html>
